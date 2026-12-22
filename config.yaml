@@ -25,3 +25,33 @@ subscriptions:
     stage: A
     diff_threshold_pct: 15
   keyword_recall_mode: or
+  intent_profiles:
+    - tag: 全球变化与草地稳定性
+      description: 优先选择草原、草甸及其他草地的野外操纵实验、长期观测和综合分析。关注干旱、降水改变、增温、氮添加及多因子交互作用对群落生产力时间稳定性、抵抗力和恢复力的影响，尤其关注物种异步性、多样性与优势种的作用。排除与草地植物群落无关的工程稳定性和作物育种研究。
+      enabled: true
+      paper_sources: [biorxiv, arxiv]
+      keywords:
+        - keyword: grassland temporal stability
+          query: Temporal stability of grassland aboveground productivity under global change
+        - keyword: grassland drought resistance
+          query: Resistance and post-drought recovery of grassland plant communities and biomass
+        - keyword: species asynchrony
+          query: Species asynchrony and compensatory dynamics stabilize productivity in grasslands
+        - keyword: grassland nitrogen addition
+          query: Effects of nitrogen enrichment on grassland diversity and community stability
+      intent_queries:
+        - query: How do warming and altered precipitation interact with nitrogen addition to affect stability in grasslands, steppes and meadows?
+        - query: How do biodiversity, dominant species and population stability mediate resistance and resilience of grassland productivity to climate extremes?
+source_backends:
+  biorxiv:
+    kind: supabase
+    enabled: true
+    url: https://lyucdwgefyfbmaiopjbk.supabase.co
+    anon_key: sb_publishable_lX-oi64Uxyd7SIVv3_w2Uw_MTOojeKq
+    schema: public
+    papers_table: biorxiv_papers
+    use_vector_rpc: true
+    vector_rpc: match_biorxiv_papers_exact
+    vector_rpc_exact: match_biorxiv_papers_exact
+    use_bm25_rpc: true
+    bm25_rpc: match_biorxiv_papers_bm25
